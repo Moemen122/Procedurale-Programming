@@ -1,0 +1,40 @@
+ALGORITHM algorithm_name
+VAR
+    set1, set2: SET OF INTEGER
+    sum,i,j,n,m: INTEGER
+BEGIN
+    // Initialize size of sets
+    REPEAT
+        
+        WRITE("Enter size of set 1: ")
+        READ(n)
+        WRITE("Enter size of set 2 : ")
+        READ(m)
+
+    UNTIL (n > 0) AND (m > 0)
+    // remplissage des ensembles
+    for i from 0 to n-1  STEP step do
+        WRITE("Enter element  of set 1: ")
+        READ(set1[i])
+        
+    end for
+    for j from 0 to m-1  STEP step do
+        WRITE("Enter element of set 2: ")
+        READ(set2[j])
+        
+    end for
+    //compare set 1 with set 2 and add to sum
+    sum := 0
+    for i from 0 to n-1 STEP step do 
+        if (set[i] NOT IN set2) then
+            sum := sum + set1[i]
+        end if
+    end for
+    //compare set 2 with set 1 and add to sum
+    for j from 0 to m-1 STEP step do 
+        if (set2[j] NOT IN set1) then
+            sum := sum + set2[j]
+        end if
+    end for 
+    WRITE("The sum of unique elements is: " +sum)
+ END
